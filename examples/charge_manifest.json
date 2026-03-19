@@ -1,0 +1,23 @@
+{
+  "interface_id": "checkout.v1.charge",
+  "version": "v1",
+  "title": "Charge Order",
+  "description": "Charges an order through a provider-managed effectful endpoint keyed by payment_id",
+  "public_method": "POST",
+  "public_path": "/relay/providers/checkout/v1/charge",
+  "upstream_mode": "http",
+  "upstream_target": "http://localhost:8090/checkout/charge",
+  "price": "1000",
+  "network": "eip155:84532",
+  "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "pay_to": "0x1111111111111111111111111111111111111111",
+  "scheme": "exact",
+  "payment_identifier_required": true,
+  "interface_type": "effectful_write",
+  "execution_mode": "provider_managed",
+  "auth_mode": "none",
+  "timeout_ms": 8000,
+  "request_schema": "{\"type\":\"object\",\"required\":[\"order_id\",\"amount\"]}",
+  "response_schema": "{\"type\":\"object\"}",
+  "extensions": "{\"provider_managed\":{\"status_target\":\"http://localhost:8090/checkout/charge/status/{payment_id}\",\"status_method\":\"GET\"}}"
+}

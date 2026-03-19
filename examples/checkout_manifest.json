@@ -1,0 +1,23 @@
+{
+  "interface_id": "checkout.v1.create",
+  "version": "v1",
+  "title": "Create Checkout Order",
+  "description": "Creates an order against the demo upstream and relies on platform-provided idempotency keys",
+  "public_method": "POST",
+  "public_path": "/relay/providers/checkout/v1/create",
+  "upstream_mode": "http",
+  "upstream_target": "http://localhost:8090/checkout/create",
+  "price": "1000",
+  "network": "eip155:84532",
+  "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "pay_to": "0x1111111111111111111111111111111111111111",
+  "scheme": "exact",
+  "payment_identifier_required": true,
+  "interface_type": "idempotent_write",
+  "execution_mode": "proxy_after_verify",
+  "auth_mode": "none",
+  "timeout_ms": 8000,
+  "request_schema": "{\"type\":\"object\",\"required\":[\"sku\",\"quantity\"]}",
+  "response_schema": "{\"type\":\"object\"}",
+  "extensions": "{}"
+}

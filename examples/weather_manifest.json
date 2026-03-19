@@ -1,0 +1,23 @@
+{
+  "interface_id": "weather.v1.current",
+  "version": "v1",
+  "title": "Current Weather",
+  "description": "Returns current weather from the demo upstream",
+  "public_method": "GET",
+  "public_path": "/relay/providers/weather/v1/current",
+  "upstream_mode": "http",
+  "upstream_target": "http://localhost:8090/weather/current",
+  "price": "1000",
+  "network": "eip155:84532",
+  "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "pay_to": "0x1111111111111111111111111111111111111111",
+  "scheme": "exact",
+  "payment_identifier_required": true,
+  "interface_type": "read_only",
+  "execution_mode": "proxy_after_verify",
+  "auth_mode": "none",
+  "timeout_ms": 8000,
+  "request_schema": "{}",
+  "response_schema": "{}",
+  "extensions": "{}"
+}
